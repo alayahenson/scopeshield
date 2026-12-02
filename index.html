@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ScopeShield — Lock the scope before you start the work</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="logo">🛡️ ScopeShield</div>
+  <p class="tagline">Paste the messy client chat. Get a scope sheet, a risk list, and a reply you can actually send — in 10 seconds. Everything runs locally; your client's words never leave this device.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>1 · Paste the brief</h2>
+    <div class="samples">
+      <span>Try a sample:</span>
+      <button data-sample="0">Vague logo job</button>
+      <button data-sample="1">Scope-creep video job</button>
+      <button data-sample="2">Clean, professional brief</button>
+    </div>
+    <textarea id="input" rows="6" placeholder="Paste the client's message here… e.g. 帮我设计一个logo，很简单，先做出来看看，改到满意为止"></textarea>
+    <button id="analyze" class="primary">Analyze brief →</button>
+    <div id="risk" class="risk hidden"></div>
+    <ul id="flags" class="flags"></ul>
+  </section>
+
+  <section class="card">
+    <h2>2 · Scope sheet</h2>
+    <div id="sheet" class="sheet"><p class="muted">Run the analyzer and your confirmation sheet appears here — edit anything before you send it.</p></div>
+  </section>
+
+  <section class="card">
+    <h2>3 · Reply drafts <small>(you review, you send — nothing is auto-sent)</small></h2>
+    <div class="tabs">
+      <button data-tone="firm" class="tab active">Polite &amp; firm</button>
+      <button data-tone="warm" class="tab">Warm</button>
+      <button data-tone="short" class="tab">Short</button>
+    </div>
+    <pre id="reply" class="reply">Your draft will appear here.</pre>
+    <button id="copy">Copy draft</button>
+    <span id="copied" class="muted"></span>
+  </section>
+</main>
+
+<footer>Built for SLAY HACKS 2026 · Local NLP pipeline, zero dependencies, zero data collection.</footer>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
